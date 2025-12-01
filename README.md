@@ -11,11 +11,22 @@ A Fabric mod that keeps chunks loaded with fake players while providing live HUD
 
 ## Requirements & Installation
 
-1. Fabric Loader 0.17.3
+1. Fabric Loader 0.17.3 or higher
 2. Fabric API compatible with Minecraft 1.21.10
-3. Place the mod JAR from `build/libs/` into the server's `mods/` folder after running `./gradlew build` (or `gradlew.bat build` on Windows)
+3. Download the mod JAR file and place it in your `\mods` folder
 
-## Key Controls (Client-side)
+## How to Use
+
+**Note:** Commands require OP rights. OPs can grant permissions to other players using `/fakeplayer permission grant <player>`.
+
+1. **Add a chunkloader**: Type `/fakeplayer add` (or `/fp add`) in chat at the location where you want to keep chunks loaded
+2. **Open menu**: Right-click on the fakeplayer to open the interactive menu
+3. **Disable a chunkloader**: Attack the fakeplayer (left-click) to disable it. It will be moved to the disabled chunkloaders list (accessible via F8)
+4. **Remove a chunkloader**: Sneak and attack (or sneak and right-click) the fakeplayer to permanently remove it, or use `/fakeplayer remove <name>`
+5. **All information**: Click the **Info** button in the menu to access all mod information, features, and details
+6. **Commands**: Under the Info button, you'll find a **Commands** button with a complete list of all available commands
+
+## Key Controls 
 
 | Key | Function |
 |-----|----------|
@@ -25,60 +36,24 @@ A Fabric mod that keeps chunks loaded with fake players while providing live HUD
 
 All keybindings are configurable under Minecraft's `Controls > Miscellaneous` section.
 
-## Core Commands (in-game reference only)
-
-The `/fakeplayer` (alias `/fp`) command group exposes everything you need for runtime control:
-- `add`, `remove`, `list`, `info` for entries and details
-- `toggle`, `setradius`, `setmobspawning`, `namevisible`, `visualize` for individual chunkloaders
-- `enableall`, `disableall`, `removeall` for system-wide adjustments
-- `reload`, `stats` for maintenance and monitoring (stats includes performance data)
-
-(For the full list, open the in-game Commands screen under the Chunkloader menu.)
-
 ## Configuration
 
-**File:** `<world-directory>/chunkloader_config.json`
+The mod automatically creates and manages a configuration file at `<world-directory>/chunkloader_config.json`. All settings can be changed via commands or the interactive map.
 
-```json
-{
-  "chunkloaders": [
-    {
-      "x": 0,
-      "z": 0,
-      "blockX": 8,
-      "blockY": 64,
-      "blockZ": 8,
-      "name": "Fakeplayer1",
-      "enabled": true,
-      "nameVisible": true,
-      "chunkRadius": 2,
-      "allowMobSpawning": true,
-      "dimension": "minecraft:overworld"
-    }
-  ]
-}
-```
+**Automatic features:**
+- Configuration is created automatically when you add your first chunkloader
+- Up to 5 backup files are created automatically (timestamped)
+- Corrupted configs are automatically restored from backups
+- Each world dimension has its own independent configuration
 
-**Key fields:**
-- `chunkRadius`: 0–3 (0 = 1 chunk, 3 = 49 chunks)
-- `allowMobSpawning`: `true` for Fakeplayer mode, `false` for Chunkplayer mode
-- `nameVisible`, `enabled`, `dimension`, coordinates, and block offsets
+## Important Notes
 
-Backups are created automatically (up to 5 files, timestamped) and restored if corruption is detected. Each world keeps an independent config.
-
-## Monitoring & Visualization
-
-- **Simulation Status HUD** (F6): Displays whether you're within the simulation distance of an active fakeplayer
-- **Chunkplayer Status HUD** (F8): Shows chunk ticket coverage and radius for chunkplayers
-- **Interactive chunk map**: Terrain-rendered map with loaded chunks, overlapping areas, and hover tooltips with action buttons
-
-Real-time markers are color-coded: green for active Fakeplayers, blue for Chunkplayers, red when disabled.
-
-## Permissions & Access
-
-- Built-in permission system via `chunkloader_permissions.json`
-- OPs can grant/revoke permissions at runtime using `/fakeplayer permission grant|revoke <player>`
-- Fallback to OP-level checks when permission system is unavailable
+- Fakeplayers never break blocks or use items
+- Name lookups are case-insensitive and suggest alternatives if a name isn't found
+- The system prevents overlapping chunkloaders and warns when positions conflict
+- Works across Overworld, Nether, and End dimensions
+- Default radius/simulation distance is 0 (1 chunk) for new chunkloaders
+- Chunkloaders can only be disabled/removed by players, not by mobs
 
 ## Build & Development
 
@@ -88,14 +63,6 @@ gradlew.bat build  # Windows
 ```
 
 The mod JAR is produced under `build/libs/` after a successful build. Use `./gradlew runClient` for local testing.
-
-## Notes
-
-- Fakeplayers never break blocks or use items
-- Name lookups are case-insensitive and suggest alternatives
-- The system prevents overlapping chunkloaders and warns when positions conflict
-- Works across Overworld, Nether, and End dimensions
-- Default radius/SD is 0 (1 chunk) for new chunkloaders
 
 ## Credits
 
