@@ -1,6 +1,6 @@
-# Chunkloader Mod for Minecraft 1.21.10
+﻿# Fakeplayer Chunkloader for Minecraft 1.21.10
 
-A Fabric mod that keeps chunks loaded with fake players while providing live HUDs and map controls for monitoring without relying on real players.
+A Minecraft mod that keeps chunks loaded with fake players while providing live HUDs and map controls for monitoring without relying on real players. Available for **Fabric**, **Forge**, and **NeoForge**.
 
 ## Highlights
 
@@ -8,12 +8,6 @@ A Fabric mod that keeps chunks loaded with fake players while providing live HUD
 - **Visual markers & HUDs**: Color-coded markers, live Simulation/Chunkplayer HUDs, and interactive chunk map
 - **Interactive map**: Terrain-rendered chunk map with controls for toggling, radius adjustments, and mode switch
 - **Resilient config**: Per-world JSON file with backups, limits, and auto-restoration
-
-## Requirements & Installation
-
-1. Fabric Loader 0.17.3 or higher
-2. Fabric API compatible with Minecraft 1.21.10
-3. Download the mod JAR file and place it in your `\mods` folder
 
 ## How to Use
 
@@ -54,15 +48,6 @@ The mod automatically creates and manages a configuration file at `<world-direct
 - Works across Overworld, Nether, and End dimensions
 - Default radius/simulation distance is 0 (1 chunk) for new chunkloaders
 - Chunkloaders can only be disabled/removed by players, not by mobs
-
-## Build & Development
-
-```sh
-./gradlew build    # Linux/macOS
-gradlew.bat build  # Windows
-```
-
-The mod JAR is produced under `build/libs/` after a successful build. Use `./gradlew runClient` for local testing.
 
 ## Credits
 

@@ -19,9 +19,9 @@ import org.lwjgl.glfw.GLFW;
 
 public class ChunkloaderClient implements ClientModInitializer {
     
-    private static KeyBinding simulationStatusHUDToggleKey;
-    private static KeyBinding chunkplayerStatusHUDToggleKey;
-    private static KeyBinding disabledChunkloadersKey;
+    public static KeyBinding simulationStatusHUDToggleKey;
+    public static KeyBinding chunkplayerStatusHUDToggleKey;
+    public static KeyBinding disabledChunkloadersKey;
     
     private static int lastChunkX = Integer.MIN_VALUE;
     private static int lastChunkZ = Integer.MIN_VALUE;
