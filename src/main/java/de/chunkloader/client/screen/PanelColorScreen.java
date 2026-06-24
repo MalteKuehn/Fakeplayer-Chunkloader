@@ -113,7 +113,7 @@ public class PanelColorScreen extends Screen {
         int colorTypeButtonWidth = fieldWidth - arrowButtonWidth * 2 - 4;
         
         ButtonWidget leftArrowButton = ButtonWidget.builder(
-            Text.literal("◀"),
+            Text.literal("<"),
             btn -> {
                 cycleColorTypeBackward();
                 unfocusTicks = 2;
@@ -133,7 +133,7 @@ public class PanelColorScreen extends Screen {
         this.addDrawableChild(colorTypeButton);
         
         ButtonWidget rightArrowButton = ButtonWidget.builder(
-            Text.literal("▶"),
+            Text.literal(">"),
             btn -> {
                 cycleColorType();
                 unfocusTicks = 2;
